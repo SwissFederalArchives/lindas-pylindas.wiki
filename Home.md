@@ -1,5 +1,5 @@
 Welcome to the cubelink wiki!
 
-# Content
+# Table of Contents
 
-* [[Timetable|Timetable]]
+[Timetable](#Timetable)

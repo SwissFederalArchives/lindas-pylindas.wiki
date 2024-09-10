@@ -1,4 +1,3 @@
-# Yaml Files
 
 `PyCube` expects two yaml files as input: one describing the cube itself and one describing its dimensions. In the following, the content of these two files is described in more details.
 

@@ -23,3 +23,22 @@
 |**Creator** | Required | List of Key-Value pairs, with `key = IRI` and the correct IRI | Describes the creator of the dataset with the correct IRI | `schema:creator`, `dcterms:creator` | |
 |**Contributor** | Required | List of Key-Value pairs, with `key = IRI` and the correct IRI and `key = Name`| Describes the contributors of the dataset. with both, the correct IRI and name | `schema:contributor`, `dcterms:contributor` | |
 |**Date Created** | Required | Date of Publication, given in ISO Format xxxx, i.e. YYYY-MM-DD | Publication date of the dataset.  |  |
+
+***
+
+## Shape Yaml
+
+| Key | Status | Expected Entry | Description | Target Predicate | Comment |
+| --- | --- | --- | --- | --- | --- |
+| **dimensions** | Required | Key-Value pairs, with keys being the column names in the provided data frame | `sh:property` | the expected values are dimension shapes, described below |
+
+### Dimension Shape
+| Key | Status | Expected Entry | Description | Target Predicate | Comment |
+| --- | --- | --- | --- | --- | --- |
+|**name** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Name of the dimension with corresponding language | `schema:name` | |
+|**description** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Description of the dimension with corresponding language | `schema:description` | |
+|**dimension type** | Required | Either `Key Dimension`, `Measure Dimension` or `Standard Error` | Type of dimension, which either is a measure dimension, key dimension or a standard error. Can only be one | `rdf:type` | |
+|**scale type** | Required | Either `nominal`, `ordinal`, `interval`, or `ratio` | Ratio type of dimension. Please refer to [link einfügen] for further details. | `qudt:scaleType`| |
+|**path** | required | a per cube unique string `path`, describing the predicate used for the dimension. | `cube:Observation` are written with `<cube_uri/observation/[unique_identifier]> <base_uri/path> "Value"`. | `sh:path` | | 
+|**mapping** | required for dimensions using URI objects | key-value pairs, at least one key-value pair with key `type` and value being either `replace` or `additive` | a logic which should be employed when mapping values in the data frame to some URI | None | see comments below | 
+|**unit** | required for measure dimensions | a SI unit (please refer to code for full list of currently supported units - feel free to add one, should you need it | Unit in which the measure dimension is provided | `unit:hasUnit` | |

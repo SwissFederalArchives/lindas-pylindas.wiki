@@ -1,7 +1,7 @@
 # Roadmap
 
 Feel free to add yourselves :) 
-The quarters are ment as rough guidelines, not something fixed. It's recommended, that each feature gets a seperate issue.
+The quarters are ment as rough guidelines, not something fixed. It's recommended, that each feature gets a seperate issue (please link them).
 
 Quarter | Features | Lead | Working on it
 ----- | ----- | ---- | ----

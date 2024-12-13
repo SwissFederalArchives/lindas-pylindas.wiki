@@ -1,10 +1,11 @@
 # Roadmap
 
-Feel free to add yourselves
+Feel free to add yourselves :) 
+The quarters are ment as rough guidelines, not something fixed.
 
 Quarter | Features | Lead | Working on it
 ----- | ----- | ---- | ----
-Q4-24 | Renaming, migration to BAR, CI | Marco | Thomas, Marco
+Q4-24 | Renaming, migration to BAR, CI, publication on pypi | Marco | Thomas, Marco
 Q1-25 | Validation (pycube) | Marco | Marco
 Q1-25 | Disentanglement of linpy and pycube | Claudio | Marco
 Q1-25 | Downloads of cubes from lindas (see here https://github.com/zazuko/cube-creator/wiki/Manually-removing-published-cube) | Marco | Marco
@@ -14,12 +15,6 @@ Q2-25 | hierarchies | |
 Q2-25 | yaml downloads | Marco | Marco 
 Q3-25 | fastAPI | |
 Q3-25 | smart upload (diff) | |
-
-Version | Features
-------|---------------
-0.1.0 | Build cubes
-
-0.1.2 | Fix Getter
 
 
 

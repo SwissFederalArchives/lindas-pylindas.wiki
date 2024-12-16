@@ -2,5 +2,5 @@ Welcome to the cubelink wiki!
 
 # Table of Contents
 
-* [[Timetable|Timetable]]
+* [[Roadmap/Timetable|Roadmap]]
 * [[Yaml Files|Yaml Files]]

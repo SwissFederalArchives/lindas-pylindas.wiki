@@ -43,3 +43,10 @@
 |**mapping** | required for dimensions using URI objects | key-value pairs, at least one key-value pair with key `type` and value being either `replace` or `additive` | a logic which should be employed when mapping values in the data frame to some URI | None | see comments below | 
 |**unit** | required for measure dimensions | a unit from the qudt:unit namespace. Refer to [these Units here](https://www.qudt.org/doc/DOC_VOCAB-UNITS.html) - namespace does not need to be provided, for example for kg, provide `KiloGM` | Unit in which the measure dimension is provided | `unit:hasUnit` | |
 |**datatype** | Required | a datatype defined in [section 3](https://www.w3.org/TR/xmlschema-2/#built-in-datatypes), without namespace | the datatype of the column in question | `sh:datatype` | currently, `cube:Undefined` is not yet supported
+
+## New features: Shared dimension generation + Concept tables
+Early March 2025, those two new features were added.  
+As there might be some refactoring about the yaml configuration, you can currently find the explanations in the respective README and in the yaml examples as comments:
+- Shared dimensions: [README](https://github.com/Kronmar-Bafu/lindas-pylindas/blob/main/pylindas/pyshareddimension/README.md) and [sd_description.yml](https://github.com/Kronmar-Bafu/lindas-pylindas/blob/main/example/Shared_Dimensions/shared_dimension_generation/sd_description.yml)  
+- Concept tables: [README](https://github.com/Kronmar-Bafu/lindas-pylindas/blob/main/example/Cubes/concept_table_airport/README.md) and [description.yml](https://github.com/Kronmar-Bafu/lindas-pylindas/blob/main/example/Cubes/concept_table_airport/description.yml)
+

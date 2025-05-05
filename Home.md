@@ -1,4 +1,4 @@
-Welcome to the cubelink wiki!
+Welcome to the pylindas wiki!
 
 # Table of Contents
 

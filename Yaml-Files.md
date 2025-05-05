@@ -42,11 +42,6 @@ Below the table you'll find a working example. For additional examples, please r
 
 | Key | Status | Expected Entry | Description | Target Predicate | Comment |
 | --- | --- | --- | --- | --- | --- |
-| **dimensions** | Required | Key-Value pairs, with keys being the column names in the provided data frame | `sh:property` | the expected values are dimension shapes, described below |
-
-### Dimension Shape
-| Key | Status | Expected Entry | Description | Target Predicate | Comment |
-| --- | --- | --- | --- | --- | --- |
 |**name** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Name of the dimension with corresponding language | `schema:name` | |
 |**description** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Description of the dimension with corresponding language | `schema:description` | |
 |**dimension type** | Required | Either `Key Dimension`, `Measure Dimension` or `Standard Error` | Type of dimension, which either is a measure dimension, key dimension or a standard error. Can only be one | `rdf:type` | |
@@ -111,68 +106,9 @@ dimensions:
     mapping:
       type: additive
       base: https://ld.admin.ch/time/year/
-  
-  Station:
-    name:
-      de: Station
-      fr: Station
-      it: Stazione
-      en: Station
-    description:
-      de: Station der Untersuchung
-    dimension-type: Key Dimension
-    scale-type: nominal
-    datatype: URI
-    path: station
-    mapping:
-      type: replace
-      replacements:
-        Bern: https://mock.ld.admin.ch/station/01
-        Zürich: https://mock.ld.admin.ch/station/02
-
-  Wert:
-    name:
-      de: Wert
-      fr: Valeur
-      it: Valore
-      en: Value
-    description:
-      de: Gemessener Wert an der Station
-    dimension-type: Measure Dimension
-    datatype: float
-    scale-type: interval
-    path: value
-    unit: KiloGM
-
-  Standardfehler:
-    name:
-      de: Standardfehler
-      fr: Erreur standard
-      it: Errore standard
-      en: Standard error
-    description:
-      de: Standardfehler des berechneten Werts
-    dimension-type: Standard Error
-    datatype: float
-    relates-to: value
-    scale-type: ratio
-    path: standardError
-    unit: PERCENT
-
-  Status:
-    name:
-      de: Veröffentlichungsstatus
-      fr: Statut de publication
-      it: Stato di pubblicazione
-      en: State of publication
-    description:
-      de: "Status der Veröffentlichung, provisorisch oder final"
-    dimension-type: Annotation
-    datatype: string
-    scale-type: nominal
-    path: status
 ```
 
+***
 
 ## New features: Shared dimension generation + Concept tables
 Early March 2025, those two new features were added.  

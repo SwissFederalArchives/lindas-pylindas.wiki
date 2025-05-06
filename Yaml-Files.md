@@ -1,6 +1,6 @@
 # Introduction
 
-`pylindas` works with dictionaries to describe meta data for the various constructs that are supported (namely `cube:Cube`, `meta:SharedDimension`). One way to construct these nested dictionaries is through a `yaml` file. They are flexible and easy to read and are currently the main way as well as the supported way to provide the necessary metadata.
+`pylindas` works with dictionaries to describe meta data for the various constructs that are supported (namely `cube:Cube`, `meta:SharedDimension`). One way to construct these nested dictionaries is through a `yaml` file. They are flexible and easy to read and are currently the main way (as well as the only supported way) to provide the necessary metadata.
 
 This page describes the structure needed for a valid `yaml` file.
 
@@ -40,16 +40,16 @@ Below the table you'll find a working example. For additional examples, please r
 
 ## `dimension`
 
-| Key | Status | Expected Entry | Description | Target Predicate | Comment |
-| --- | --- | --- | --- | --- | --- |
-|**name** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Name of the dimension with corresponding language | `schema:name` | |
-|**description** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Description of the dimension with corresponding language | `schema:description` | |
-|**dimension type** | Required | Either `Key Dimension`, `Measure Dimension` or `Standard Error` | Type of dimension, which either is a measure dimension, key dimension or a standard error. Can only be one | `rdf:type` | |
-|**scale type** | Required | Either `nominal`, `ordinal`, `interval`, or `ratio` | Ratio type of dimension. Please refer to [link einfügen] for further details. | `qudt:scaleType`| |
-|**path** | required | a per cube unique string `path`, describing the predicate used for the dimension. | `cube:Observation` are written with `<cube_uri/observation/[unique_identifier]> <base_uri/path> "Value"`. | `sh:path` | | 
-|**mapping** | required for dimensions using URI objects | key-value pairs, at least one key-value pair with key `type` and value being either `replace` or `additive` | a logic which should be employed when mapping values in the data frame to some URI | None | see comments below | 
+| Key | Status | Expected Entry | Description | Target Predicate |
+| --- | --- | --- | --- | --- |
+|**name** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Name of the dimension with corresponding language | `schema:name` |
+|**description** | Required | Key-Value pairs, with key being a language short hand and the corresponding value | Description of the dimension with corresponding language | `schema:description` |
+|**dimension type** | Required | Either `Key Dimension`, `Measure Dimension` or `Standard Error` | Type of dimension, which either is a measure dimension, key dimension or a standard error. Can only be one | `rdf:type` |
+|**scale type** | Required | Either `nominal`, `ordinal`, `interval`, or `ratio` | Ratio type of dimension. Please refer to [link einfügen] for further details. | `qudt:scaleType`|
+|**path** | required | a per cube unique string `path`, describing the predicate used for the dimension. | `cube:Observation` are written with `<cube_uri/observation/[unique_identifier]> <base_uri/path> "Value"`. | `sh:path` | 
+|**mapping** | required for dimensions using URI objects | key-value pairs, at least one key-value pair with key `type` and value being either `replace` or `additive` | a logic which should be employed when mapping values in the data frame to some URI | None | 
 |**unit** | required for measure dimensions | a unit from the qudt:unit namespace. Refer to [these Units here](https://www.qudt.org/doc/DOC_VOCAB-UNITS.html) - namespace does not need to be provided, for example for kg, provide `KiloGM` | Unit in which the measure dimension is provided | `unit:hasUnit` | |
-|**datatype** | Required | a datatype defined in [section 3](https://www.w3.org/TR/xmlschema-2/#built-in-datatypes), without namespace | the datatype of the column in question | `sh:datatype` | currently, `cube:Undefined` is not yet supported
+|**datatype** | Required | a datatype defined in [section 3](https://www.w3.org/TR/xmlschema-2/#built-in-datatypes), without namespace | the datatype of the column in question | `sh:datatype` | 
 
 ### Example
 ```yaml
